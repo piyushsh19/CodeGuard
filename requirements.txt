@@ -1,0 +1,13 @@
+langgraph>=0.2
+langchain>=0.3
+langchain-anthropic>=0.3
+anthropic>=0.40
+ruff>=0.8
+bandit>=1.8
+pytest>=8.0
+python-dotenv>=1.0
+rich>=13.0
+# Phase 4+ (uncomment when you get there)
+# chromadb
+# Phase 6+ (uncomment when you get there)
+# langsmith
