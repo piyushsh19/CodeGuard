@@ -7,7 +7,7 @@
 ## Steps
 
 1. **Python environment**
-   - Confirm Python ≥ 3.11: `python3 --version`
+   - Confirm Python ≥ 3.10: `python3 --version` (your machine has 3.10.12, no 3.11+ available without installing one — 3.10 is fine for everything in this project, see decision log in `docs/01_architecture.md`)
    - Create a virtual env inside the project: `python3 -m venv .venv && source .venv/bin/activate`
 
 2. **Install dependencies**
