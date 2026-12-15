@@ -84,7 +84,14 @@ def triage_node(state: CodeGuardState) -> dict:
 
 def generate_fix_node(state: CodeGuardState) -> dict:
     """REAL LLM call: propose a fix + test for the current finding."""
-    finding = state["current_finding"]
+    finding = state.get("current_finding")
+    if finding is None:
+        # Guards against a scan/triage run that found nothing - not reachable with
+        # today's stub data, but will be the very first real edge case once Phase 3
+        # points scan_node at a repo with no findings at all.
+        rprint(Panel("generate_fix_node: no current_finding - nothing to fix, skipping", style="dim"))
+        return {"candidate_patch": None, "candidate_test": None}
+
     file_content = read_file.invoke({"path": finding["file"]})
 
     model = get_chat_model().with_structured_output(FixProposal)
