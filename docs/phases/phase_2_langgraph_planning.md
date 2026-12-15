@@ -14,7 +14,7 @@
    - `scan_node` — stub for now (returns hardcoded fake findings); real scanners come in Phase 3.
    - `triage_node` — LLM call: given raw findings, output a ranked/grouped list with a confidence score and category (style / security / logic) per finding. Force structured output (JSON schema or LangChain's `.with_structured_output()`) — this is your first lesson in why free-text LLM output is unreliable for anything downstream code needs to parse.
    - `generate_fix_node` — LLM call: given one finding + the file content, produce a patch + a test.
-   - `verify_node` — stub for now (always "pass"); real test execution comes in Phase 3.
+   - `verify_node` — stub for now; implemented to fail on attempt 0 and pass on attempt ≥ 1 (not "always pass" as originally planned) so the retry edge actually fires during this phase instead of being untested until Phase 3. Real test execution comes in Phase 3.
    - `report_node` — assembles a Markdown summary from everything in state.
 
 3. **Wire the graph**
